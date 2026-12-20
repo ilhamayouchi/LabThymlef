@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Médecin</title></head>
+<body>
+<nav>
+    <a th:href="@{/rendez-vous}">Rendez-vous</a> |
+    <a th:href="@{/patients}">Patients</a> |
+    <a th:href="@{/medecins}">Médecins</a> |
+    <a th:href="@{/statistiques}">Statistiques</a>
+</nav>
+<hr>
+<h1>Médecin</h1>
+
+<form th:action="@{/medecins/enregistrer}" th:object="${medecin}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <p><label>Nom : <input th:field="*{nom}" required></label></p>
+    <p><label>Spécialité : <input th:field="*{specialite}" required></label></p>
+    <button type="submit">Enregistrer</button>
+    <a th:href="@{/medecins}">Annuler</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Statistiques</title></head>
+<body>
+<nav>
+    <a th:href="@{/rendez-vous}">Rendez-vous</a> |
+    <a th:href="@{/patients}">Patients</a> |
+    <a th:href="@{/medecins}">Médecins</a> |
+    <a th:href="@{/statistiques}">Statistiques</a>
+</nav>
+<hr>
+<h1>Statistiques</h1>
+
+<h2>Nombre de rendez-vous par spécialité et par mois</h2>
+<table border="1" cellpadding="5">
+    <tr><th>Spécialité</th><th>Mois</th><th>Nombre</th></tr>
+    <th:block th:each="s : ${statistiques}">
+        <tr th:each="m : ${s.value}">
+            <td th:text="${s.key}"></td><td th:text="${m.key}"></td><td th:text="${m.value}"></td>
+        </tr>
+    </th:block>
+</table>
+<h2>Taux de no-show</h2>
+<p>Rendez-vous absents : <span th:text="${absents}"></span></p>
+<p>Rendez-vous passés non annulés : <span th:text="${eligibles}"></span></p>
+<p>Taux : <span th:text="${#numbers.formatDecimal(taux, 1, 2)}"></span> %</p>
+<p>Calcul : absents / rendez-vous passés non annulés × 100 (0 si aucun rendez-vous éligible).</p>
+</body>
+</html>

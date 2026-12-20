@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Créer un rendez-vous</title></head>
+<body>
+<nav>
+    <a th:href="@{/rendez-vous}">Rendez-vous</a> |
+    <a th:href="@{/patients}">Patients</a> |
+    <a th:href="@{/medecins}">Médecins</a> |
+    <a th:href="@{/statistiques}">Statistiques</a>
+</nav>
+<hr>
+<h1>Créer un rendez-vous</h1>
+
+<form th:action="@{/rendez-vous/enregistrer}" method="post">
+    <p><label>Patient :
+        <select name="patientId" required>
+            <option value="">Choisir un patient</option>
+            <option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.nom}"></option>
+        </select>
+    </label></p>
+    <p><label>Médecin :
+        <select name="medecinId" required>
+            <option value="">Choisir un médecin</option>
+            <option th:each="m : ${medecins}" th:value="${m.id}" th:text="${m.nom + ' (' + m.specialite + ')'}"></option>
+        </select>
+    </label></p>
+    <p><label>Date et heure : <input type="datetime-local" name="dateHeure" required></label></p>
+    <p><label>Motif : <input type="text" name="motif" required></label></p>
+    <button type="submit">Enregistrer</button>
+    <a th:href="@{/rendez-vous}">Annuler</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Liste des rendez-vous</title></head>
+<body>
+<nav>
+    <a th:href="@{/rendez-vous}">Rendez-vous</a> |
+    <a th:href="@{/patients}">Patients</a> |
+    <a th:href="@{/medecins}">Médecins</a> |
+    <a th:href="@{/statistiques}">Statistiques</a>
+</nav>
+<hr>
+<h1>Liste des rendez-vous</h1>
+
+<p><a th:href="@{/rendez-vous/nouveau}">Créer un rendez-vous</a></p>
+<form method="get" th:action="@{/rendez-vous}">
+    <label>Médecin :
+        <select name="medecinId"><option value="">Tous</option>
+            <option th:each="m : ${medecins}" th:value="${m.id}" th:text="${m.nom}" th:selected="${m.id == medecinId}"></option>
+        </select>
+    </label>
+    <label>Spécialité :
+        <select name="specialite"><option value="">Toutes</option>
+            <option th:each="s : ${specialites}" th:value="${s}" th:text="${s}" th:selected="${s == specialite}"></option>
+        </select>
+    </label>
+    <label>Date : <input type="date" name="date" th:value="${date}"></label>
+    <label>Statut :
+        <select name="statut"><option value="">Tous</option>
+            <option th:each="s : ${statuts}" th:value="${s}" th:text="${s}" th:selected="${s == statut}"></option>
+        </select>
+    </label>
+    <button type="submit">Filtrer</button>
+    <a th:href="@{/rendez-vous}">Réinitialiser</a>
+</form>
+<br>
+<table border="1" cellpadding="5">
+    <tr><th>ID</th><th>Patient</th><th>Médecin</th><th>Spécialité</th><th>Date et heure</th><th>Motif</th><th>Statut</th><th>Actions</th></tr>
+    <tr th:each="r : ${rendezVous}">
+        <td th:text="${r.id}"></td><td th:text="${r.patient.nom}"></td>
+        <td th:text="${r.medecin.nom}"></td><td th:text="${r.medecin.specialite}"></td>
+        <td th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
+        <td th:text="${r.motif}"></td><td th:text="${r.statut}"></td>
+        <td>
+            <form th:action="@{/rendez-vous/statut/{id}(id=${r.id})}" method="post">
+                <button name="statut" value="CONFIRME">Valider</button>
+                <button name="statut" value="ANNULE">Annuler</button>
+                <button name="statut" value="ABSENT">Absent</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

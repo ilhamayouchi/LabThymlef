@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Liste des médecins</title></head>
+<body>
+<nav>
+    <a th:href="@{/rendez-vous}">Rendez-vous</a> |
+    <a th:href="@{/patients}">Patients</a> |
+    <a th:href="@{/medecins}">Médecins</a> |
+    <a th:href="@{/statistiques}">Statistiques</a>
+</nav>
+<hr>
+<h1>Liste des médecins</h1>
+
+<p><a th:href="@{/medecins/nouveau}">Ajouter un médecin</a></p>
+<p th:if="${erreur}" th:text="${erreur}"></p>
+<table border="1" cellpadding="5">
+    <tr><th>ID</th><th>Nom</th><th>Spécialité</th><th>Actions</th></tr>
+    <tr th:each="m : ${medecins}">
+        <td th:text="${m.id}"></td><td th:text="${m.nom}"></td><td th:text="${m.specialite}"></td>
+        <td><a th:href="@{/medecins/modifier/{id}(id=${m.id})}">Modifier</a>
+            <form th:action="@{/medecins/supprimer/{id}(id=${m.id})}" method="post" style="display:inline">
+                <button type="submit">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
