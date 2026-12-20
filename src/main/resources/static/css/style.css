@@ -1,0 +1,252 @@
+
+/* Configuration générale */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f5f9;
+    color: #243447;
+    margin: 0;
+    padding: 25px 6%;
+}
+
+/* Barre de navigation */
+nav {
+    background-color: #145674;
+    padding: 20px 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: transparent;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: #238b9b;
+    color: white;
+}
+
+/* Titres */
+h1 {
+    color: #145674;
+    font-size: 30px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #145674;
+    font-size: 21px;
+    margin-top: 30px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #d5e1e8;
+    margin: 20px 0;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    margin-top: 20px;
+}
+
+th {
+    background-color: #145674;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px;
+    color: #344354;
+    border-bottom: 1px solid #e4ebf0;
+}
+
+th, td {
+    border-left: none;
+    border-right: none;
+}
+
+tr:nth-child(even) {
+    background-color: #f7fafc;
+}
+
+tr:hover {
+    background-color: #eaf4f7;
+}
+
+/* Formulaires */
+form {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+form p {
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 500;
+    color: #344354;
+}
+
+input, select, textarea {
+    padding: 11px 14px;
+    border: 1px solid #ccd9e2;
+    border-radius: 6px;
+    background-color: #fafcfd;
+    font-size: 14px;
+    color: #243447;
+    margin: 6px;
+    outline: none;
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #238b9b;
+    box-shadow: 0 0 0 3px rgba(35, 139, 155, 0.12);
+}
+
+/* Boutons */
+button {
+    background-color: #238b9b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(0.90);
+}
+
+/* Liens */
+a {
+    color: #177c93;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    color: #145674;
+}
+
+/* Boutons ajouter et créer */
+body > p > a {
+    display: inline-block;
+    background-color: #238b9b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+/* Actions dans les tableaux */
+td a {
+    display: inline-block;
+    background-color: #e8f2fc;
+    color: #2563a6;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin: 3px;
+}
+
+td form {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+td button {
+    padding: 8px 12px;
+    margin: 3px;
+    font-size: 13px;
+}
+
+/* Bouton supprimer */
+form[action*="supprimer"] button {
+    background-color: #dc3545;
+}
+
+/* Statuts des rendez-vous */
+button[value="CONFIRME"] {
+    background-color: #27956b;
+}
+
+button[value="ANNULE"] {
+    background-color: #dc3545;
+}
+
+button[value="ABSENT"] {
+    background-color: #d58a20;
+}
+
+/* Statistiques */
+body > p {
+    line-height: 1.8;
+}
+
+h2 + p {
+    background-color: white;
+    padding: 16px;
+    border-left: 4px solid #238b9b;
+    border-radius: 6px;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 5px;
+        padding: 12px;
+    }
+
+    nav a {
+        padding: 8px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    input, select {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
