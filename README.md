@@ -1,13 +1,12 @@
 # TP — Rendez-vous Clinique
-Spring Boot 3, Java 17, Spring Data JPA, H2 et Thymeleaf (pages HTML simples).
 
-Lancer depuis le dossier du projet :
-```bash
-mvn spring-boot:run
-```
-Ouvrir http://localhost:8080/
+## Affichage des interfaces : 
 
-Créer un patient, créer un médecin, puis créer un rendez-vous. Valider, annuler ou marquer absent.
-Tester les filtres et la page Statistiques.
-La base H2 est en mémoire ; les données disparaissent à l'arrêt.
-Le taux de no-show utilise les rendez-vous passés non annulés : absents / total éligible × 100.
+<img width="1918" height="1021" alt="image" src="https://github.com/user-attachments/assets/45064f55-a967-4246-a6c0-cd31cf074254" />
+
+
+<img width="1867" height="906" alt="image" src="https://github.com/user-attachments/assets/06cc9ab1-441a-455e-adb6-c1d9b1b2baa6" />
+
+<img width="1912" height="1017" alt="image" src="https://github.com/user-attachments/assets/db4e48be-f3cc-4526-8da9-e46f48230870" />
+
+<img width="959" height="508" alt="image" src="https://github.com/user-attachments/assets/bba84ca8-38fe-4951-9ada-47ec5956cace" />
